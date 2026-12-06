@@ -1,0 +1,393 @@
+/* ================================================
+   CSS VARIABLES - biteguriye light/dark theme
+   ================================================ */
+:root {
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-header: #4a76a8;
+    --bg-header-hover: #3b5f87;
+    --bg-messages-box: #e9edf1;
+    --bg-message-theirs: #ffffff;
+    --bg-message-mine: #4a76a8;
+    --bg-friend-row: #f5f6f8;
+    --bg-friend-row-hover: #e4e9ef;
+    --text-primary: #222222;
+    --text-secondary: #888888;
+    --text-on-header: #ffffff;
+    --border-color: #cccccc;
+    --error-color: #d9534f;
+    --success-color: #28a745;
+}
+
+.dark-theme {
+    --bg-body: #17191c;
+    --bg-card: #242526;
+    --bg-header: #2d3a4a;
+    --bg-header-hover: #24303d;
+    --bg-messages-box: #18191a;
+    --bg-message-theirs: #3a3b3c;
+    --bg-message-mine: #2d5a8c;
+    --bg-friend-row: #3a3b3c;
+    --bg-friend-row-hover: #4a4b4c;
+    --text-primary: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --text-on-header: #ffffff;
+    --border-color: #555555;
+    --error-color: #ff6b6b;
+    --success-color: #4cd964;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg-body);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* ---------- Login / Register ---------- */
+.auth-box {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    width: 320px;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-header);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-box button:hover {
+    background: var(--bg-header-hover);
+}
+
+.auth-box a {
+    color: var(--bg-header);
+}
+
+.error { color: var(--error-color); padding: 0 15px; }
+.success { color: var(--success-color); padding: 0 15px; }
+
+/* ---------- Chat ---------- */
+.chat-container {
+    width: 500px;
+    height: 600px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: var(--bg-header);
+    color: var(--text-on-header);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header a {
+    color: var(--text-on-header);
+    text-decoration: underline;
+}
+
+.messages-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: var(--bg-messages-box);
+}
+
+.message {
+    max-width: 70%;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--bg-message-theirs);
+    color: var(--text-primary);
+}
+
+.message.mine {
+    margin-left: auto;
+    background: var(--bg-message-mine);
+    color: #fff;
+}
+
+.message-meta {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.message-text {
+    word-wrap: break-word;
+}
+
+.message-actions {
+    margin-top: 5px;
+    display: flex;
+    gap: 8px;
+}
+
+.message-actions button {
+    font-size: 11px;
+    padding: 3px 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.3);
+    color: #fff;
+}
+
+.message.mine .message-actions button:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+.message-form {
+    display: flex;
+    border-top: 1px solid var(--border-color);
+}
+
+.message-form input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.message-form button {
+    padding: 12px 20px;
+    background: var(--bg-header);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.message-form button:hover {
+    background: var(--bg-header-hover);
+}
+
+/* ---------- Friends page ---------- */
+.friends-container {
+    width: 500px;
+    max-height: 650px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.friends-body {
+    padding: 15px 20px;
+    overflow-y: auto;
+    color: var(--text-primary);
+}
+
+.friends-section {
+    margin-bottom: 20px;
+}
+
+.friends-section h3 {
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.friends-section input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.friend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--bg-friend-row);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.friend-link {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.friend-link:hover {
+    background: var(--bg-friend-row-hover);
+}
+
+.chat-arrow {
+    color: var(--bg-header);
+    font-size: 13px;
+}
+
+.friend-row button {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.btn-accept {
+    background: var(--success-color);
+    color: #fff;
+}
+
+.btn-reject {
+    background: var(--error-color);
+    color: #fff;
+}
+
+.muted {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.back-link {
+    color: var(--text-on-header);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Notification badge ---------- */
+.badge {
+    display: inline-block;
+    background: var(--error-color);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 1px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+}
+
+.friend-name-wrap {
+    display: flex;
+    align-items: center;
+}
+
+/* ---------- Settings page ---------- */
+.radio-row {
+    display: block;
+    padding: 8px 0;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.radio-row input {
+    margin-right: 8px;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-header);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.btn-save:hover {
+    background: var(--bg-header-hover);
+}
+
+.settings-link {
+    color: var(--text-on-header);
+    text-decoration: none;
+    margin-left: 6px;
+}
+
+.settings-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Online/Offline status ---------- */
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.status-dot.online {
+    background: #2ecc71;
+}
+
+.status-dot.offline {
+    background: #b0b3b8;
+}
+
+.status-text {
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 4px;
+}
+
+.status-text.online {
+    color: #2ecc71;
+}
+
+.status-text.offline {
+    color: #b0b3b8;
+}
